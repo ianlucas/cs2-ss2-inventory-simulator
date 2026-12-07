@@ -39,6 +39,7 @@ public partial class InventorySimulator(ISwiftlyCore core) : BasePlugin(core)
         _getItemInLoadoutHookGuid = Natives.CCSPlayerInventory_GetItemInLoadout.AddHook(
             OnGetItemInLoadout
         );
+        _setWearablesHookGuid = Natives.CCSPlayer_ItemServices_SetWearables.AddHook(OnSetWearables);
         OnFileChanged();
         OnIsRequireInventoryChanged(ConVars.IsRequireInventory.Value);
         OnIsSprayOnUseChanged(ConVars.IsSprayOnUse.Value);
@@ -48,6 +49,7 @@ public partial class InventorySimulator(ISwiftlyCore core) : BasePlugin(core)
 
     private Guid _giveNamedItemHookGuid;
     private Guid _getItemInLoadoutHookGuid;
+    private Guid _setWearablesHookGuid;
     private Guid? _activatePlayerHookGuid;
     private Guid? _chickenManagerPostSimulateHookGuid;
     private bool _isProcessUsercmdsHooked = false;
@@ -148,6 +150,7 @@ public partial class InventorySimulator(ISwiftlyCore core) : BasePlugin(core)
     {
         Natives.CCSPlayer_ItemServices_GiveNamedItem.RemoveHook(_giveNamedItemHookGuid);
         Natives.CCSPlayerInventory_GetItemInLoadout.RemoveHook(_getItemInLoadoutHookGuid);
+        Natives.CCSPlayer_ItemServices_SetWearables.RemoveHook(_setWearablesHookGuid);
         OnIsRequireInventoryChanged(false);
         OnIsSprayOnUseChanged(false);
         OnIsPetImmortalChanged(false);

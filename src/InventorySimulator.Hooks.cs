@@ -77,6 +77,21 @@ public partial class InventorySimulator
         };
     }
 
+    public Natives.CCSPlayer_ItemServices_SetWearablesDelegate OnSetWearables(
+        Func<Natives.CCSPlayer_ItemServices_SetWearablesDelegate> next
+    )
+    {
+        return (thisPtr) =>
+        {
+            next()(thisPtr);
+            var pawn = Core
+                .Memory.ToSchemaClass<CCSPlayer_ItemServices>(thisPtr)
+                .Pawn?.As<CCSPlayerPawn>();
+            if (pawn?.IsValid == true)
+                pawn.SyncGlovesBodygroup();
+        };
+    }
+
     public Natives.CCSPlayerInventory_GetItemInLoadoutDelegate OnGetItemInLoadout(
         Func<Natives.CCSPlayerInventory_GetItemInLoadoutDelegate> next
     )

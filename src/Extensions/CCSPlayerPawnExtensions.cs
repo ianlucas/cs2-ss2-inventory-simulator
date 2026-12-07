@@ -27,19 +27,14 @@ public static class CCSPlayerPawnExtensions
             Natives.CCSPlayerPawn_SetModelFromClass.Call(self.Address);
         }
 
-        public void RefreshGloves(bool hasGloves)
+        public void RefreshGloves()
         {
-            self.AcceptInput("SetBodygroup", "first_or_third_person,0");
-            Runtime.Core.Scheduler.NextWorldUpdate(() =>
-            {
-                if (!self.IsValid)
-                    return;
-                self.ItemServices?.UpdateWearables();
-                if (!hasGloves)
-                    return;
-                self.EconGlovesChanged++;
-                self.EconGlovesChangedUpdated();
-            });
+            self.ItemServices?.UpdateWearables();
+        }
+
+        public void SyncGlovesBodygroup()
+        {
+            self.SetBodygroupByName("first_or_third_person", self.EconGloves.Initialized ? 1 : 0);
         }
     }
 }
