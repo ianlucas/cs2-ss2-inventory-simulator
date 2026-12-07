@@ -98,10 +98,6 @@ public static class IPlayerExtensions
             {
                 if (!self.IsValid)
                     return;
-                var gloves = self
-                    .Controller.GetState()
-                    .Inventory?.GetGloves(self.Controller.TeamNum, ConVars.IsFallbackTeam.Value);
-                self.PlayerPawn?.RefreshGloves(gloves != null);
                 self.RespawnPet();
             });
         }
@@ -158,7 +154,7 @@ public static class IPlayerExtensions
             var itemServices = pawn.ItemServices;
             if (itemServices != null)
                 pawn.AcceptInput("SetBodygroup", $"defusekit,{(itemServices.HasDefuser ? 1 : 0)}");
-            pawn.RefreshGloves(inventory.GetGloves(teamNum, ConVars.IsFallbackTeam.Value) != null);
+            pawn.RefreshGloves();
         }
 
         public void RegiveGloves(PlayerInventory inventory, PlayerInventory? oldInventory)
@@ -172,7 +168,7 @@ public static class IPlayerExtensions
             var oldItem = oldInventory?.GetGloves(teamNum, isFallbackTeam);
             if (oldItem == item)
                 return;
-            pawn.RefreshGloves(item != null);
+            pawn.RefreshGloves();
         }
 
         public void RegivePet(PlayerInventory inventory, PlayerInventory? oldInventory)
