@@ -15,7 +15,7 @@ public static class CCSPlayerController_InventoryServicesExtensions
         public unsafe CCSPlayerInventory Inventory =>
             new(
                 (nint)Unsafe.AsPointer(ref self.PersonaDataXpTrailLevel)
-                    + Natives.CCSPlayerController_InventoryServices_m_pInventory
+                    + Natives.CCSPlayerController_InventoryServices_m_Inventory
             );
     }
 }

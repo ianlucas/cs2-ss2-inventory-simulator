@@ -77,8 +77,8 @@ public partial class InventorySimulator
         };
     }
 
-    public Natives.CCSPlayer_ItemServices_SetWearablesDelegate OnSetWearables(
-        Func<Natives.CCSPlayer_ItemServices_SetWearablesDelegate> next
+    public Natives.CCSPlayer_ItemServices_GiveDefaultWearablesDelegate OnGiveDefaultWearables(
+        Func<Natives.CCSPlayer_ItemServices_GiveDefaultWearablesDelegate> next
     )
     {
         return (thisPtr) =>
@@ -144,7 +144,7 @@ public partial class InventorySimulator
         };
     }
 
-    public Natives.CCSChickenManager_ServerGamePostSimulateDelegate OnChickenManagerServerGamePostSimulate(
+    public Natives.CCSChickenManager_ServerGamePostSimulateDelegate OnServerGamePostSimulate(
         Func<Natives.CCSChickenManager_ServerGamePostSimulateDelegate> next
     )
     {
