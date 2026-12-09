@@ -19,5 +19,7 @@ public struct CGCClientSharedObjectCache(nint address) : INativeHandle
     public readonly SOID_t Owner =>
         !IsValid
             ? throw new InvalidOperationException("Invalid cache.")
-            : Marshal.PtrToStructure<SOID_t>(Address + Natives.CGCClientSharedObjectCache_m_Owner);
+            : Marshal.PtrToStructure<SOID_t>(
+                Address + Natives.CGCClientSharedObjectCache_m_IDOwner
+            );
 }

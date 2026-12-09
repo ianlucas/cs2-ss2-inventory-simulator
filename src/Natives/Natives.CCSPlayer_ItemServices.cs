@@ -23,10 +23,10 @@ public static partial class Natives
             "CCSPlayer_ItemServices::GiveNamedItem"
         );
 
-    public delegate void CCSPlayer_ItemServices_SetWearablesDelegate(nint thisPtr);
+    public delegate void CCSPlayer_ItemServices_GiveDefaultWearablesDelegate(nint thisPtr);
 
-    public static readonly IUnmanagedFunction<CCSPlayer_ItemServices_SetWearablesDelegate> CCSPlayer_ItemServices_SetWearables =
-        GetFunctionBySignature<CCSPlayer_ItemServices_SetWearablesDelegate>(
-            "CCSPlayer_ItemServices::SetWearables"
+    public static readonly IUnmanagedFunction<CCSPlayer_ItemServices_GiveDefaultWearablesDelegate> CCSPlayer_ItemServices_GiveDefaultWearables =
+        GetFunctionBySignature<CCSPlayer_ItemServices_GiveDefaultWearablesDelegate>(
+            "CCSPlayer_ItemServices::GiveDefaultWearables"
         );
 }
